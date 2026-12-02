@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Parking – Tec de Monterrey | Lab 3</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">P</span>
+      <div>
+        <h1>Smart Parking</h1>
+        <p>Estacionamiento Tec de Monterrey, Campus Querétaro · Simulación IoT</p>
+      </div>
+    </div>
+    <div class="estado-sistema">
+      <span id="indicador-live" class="live"></span>
+      <span id="texto-live">Sensores en línea</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 1. Visualización del estacionamiento -->
+    <section class="panel mapa-panel">
+      <div class="panel-header">
+        <h2>Mapa del estacionamiento</h2>
+        <div class="leyenda">
+          <span><i class="dot disponible"></i> Disponible</span>
+          <span><i class="dot ocupado"></i> Ocupado</span>
+          <span><i class="dot cambio"></i> Cambio reciente</span>
+        </div>
+      </div>
+
+      <div class="mapa" id="mapa">
+        <img src="estacionamiento.jpg" alt="Vista aérea del estacionamiento del Tec de Monterrey">
+        <!-- Contenedor girado que se alinea con el estacionamiento de la foto -->
+        <div class="lote" id="lote"></div>
+      </div>
+      <p class="ayuda">Haz clic en un cajón para cambiar su estado manualmente. Pasa el cursor para ver el sensor.</p>
+    </section>
+
+    <!-- 4. Dashboard -->
+    <aside class="panel dashboard">
+      <h2>Panel de control</h2>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-label">Total de espacios</span>
+          <span class="stat-valor" id="total">0</span>
+        </div>
+        <div class="stat ocupado">
+          <span class="stat-label">Ocupados</span>
+          <span class="stat-valor" id="ocupados">0</span>
+        </div>
+        <div class="stat disponible">
+          <span class="stat-label">Disponibles</span>
+          <span class="stat-valor" id="disponibles">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Ocupación</span>
+          <span class="stat-valor" id="porcentaje">0%</span>
+        </div>
+      </div>
+
+      <div class="barra">
+        <div class="barra-relleno" id="barra-relleno"></div>
+      </div>
+      <p class="barra-texto" id="mensaje-ocupacion">—</p>
+
+      <h3>Ocupación por sección</h3>
+      <ul class="secciones" id="secciones"></ul>
+
+      <h3>Simulación de sensores</h3>
+      <div class="controles">
+        <button id="btn-pausa" class="btn">⏸ Pausar</button>
+        <button id="btn-aleatorio" class="btn secundario">🎲 Reiniciar aleatorio</button>
+      </div>
+      <label class="velocidad">
+        Intervalo de lectura: <strong id="velocidad-texto">2 s</strong>
+        <input type="range" id="velocidad" min="1" max="10" value="2">
+      </label>
+
+      <h3>Últimas lecturas</h3>
+      <ul class="bitacora" id="bitacora"></ul>
+      <p class="actualizado">Última actualización: <span id="hora">—</span></p>
+    </aside>
+  </main>
+
+  <footer>
+    Lab 3 · Prototipo con datos simulados (HTML, CSS y JavaScript). No se conecta a sensores físicos.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
